@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PDF Form Filler</title><meta name="description" content="Open any PDF form, answer plain questions, and get the form filled for you."><meta name="theme-color" content="#1546d2">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self';script-src 'self' 'wasm-unsafe-eval' blob:;worker-src 'self' blob:;connect-src 'self' blob: data:;img-src 'self' blob: data:;style-src 'self' 'unsafe-inline';font-src 'self' blob: data:;object-src 'none';base-uri 'none';form-action 'none'">
-<link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css?v=3"></head><body>
+<link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css?v=4"></head><body>
 <header><a class="brand" href="./"><img src="icon.svg" alt="" width="34" height="34"><span>PDF Form Filler</span></a>
 <div id="tools" hidden><span id="fname"></span><button id="undo" class="ghost" data-i="undo" aria-label="Undo" title="Undo"></button><button id="redo" class="ghost" data-i="redo" aria-label="Redo" title="Redo"></button><button id="open2" class="ghost" data-i="open">Open</button>
 <div class="menu"><button id="savem" class="sun" data-i="save" aria-haspopup="true" aria-expanded="false">Save</button><div id="savebox" class="pop" hidden>
@@ -27,4 +27,4 @@
 <section id="paper"><p id="hint" role="status"></p><div id="desk"><nav id="thumbs" aria-label="Pages"></nav><div id="pages"></div></div></section></div>
 <dialog id="sd"><h2>Draw your signature</h2><canvas id="pad" width="1200" height="360"></canvas><div class="row"><button id="sclr">Clear</button><button id="scan">Cancel</button><button id="sok" class="ink">Use signature</button></div></dialog>
 <div id="busy" hidden role="status"><div class="ld"><i></i><i></i><i></i></div><p id="bmsg">Reading the form…</p></div>
-<script src="lib/pdf-lib.min.js"></script><script type="module" src="app.js?v=2"></script></body></html>
+<script src="lib/pdf-lib.min.js"></script><script type="module" src="app.js?v=4"></script></body></html>
