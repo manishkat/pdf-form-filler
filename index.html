@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PDF Form Filler</title><meta name="description" content="Open any PDF form, answer plain questions, and get the form filled for you.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';script-src 'self' 'wasm-unsafe-eval' blob:;worker-src 'self' blob:;connect-src 'self' blob: data:;img-src 'self' blob: data:;style-src 'self' 'unsafe-inline';font-src 'self' blob: data:;object-src 'none';base-uri 'none';form-action 'none'">
+<link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css"></head><body>
+<header><a class="brand" href="./"><img src="icon.svg" alt="" width="28" height="28">PDF Form Filler</a>
+<div id="tools" hidden><span id="fname"></span><button id="undo">Undo</button><button id="open2">Open another</button><button id="save" class="ink">Save PDF</button></div></header>
+<main id="start"><section><h1>Open a form. Answer the questions. It fills itself.</h1>
+<p>Choose any PDF form, or a photo of one. The app reads every page, works out what needs an answer, and writes your answers in the right places.</p>
+<div id="drop"><button id="pick" class="ink big">Choose a PDF or photo</button><span>or drop it here</span></div><input type="file" id="file" accept="application/pdf,image/png,image/jpeg" hidden>
+<button id="sample" class="link">Try it with a sample form</button><p id="err" role="alert"></p>
+<p class="quiet">Your form and answers stay on this device. Nothing is uploaded or stored, so finish and save before you close the page.</p></section><img id="demo" src="demo.png" alt="A sample club form with every answer filled in" width="920" height="1080"></main>
+<div id="work" hidden><nav id="tabs" aria-label="View"><button data-v="ask" aria-pressed="true">Questions</button><button data-v="paper" aria-pressed="false">Form</button></nav>
+<aside id="ask"><section id="tell"><h2><label for="story">Tell it about yourself</label></h2><textarea id="story" rows="5" placeholder="My name is Alex Morgan. I live at 12 Banksia Street, Fannie Bay NT 0820. Born 4 June 1998. Phone 0400 000 000. I am casual."></textarea>
+<div class="row"><button id="fill" class="ink">Fill the form</button><button id="mic">Speak</button></div><p id="report" role="status"></p></section>
+<section><div class="qhead"><h2>Questions from this form</h2><button id="next">Next empty</button></div><p id="count" class="quiet"></p><div id="qs"></div></section></aside>
+<section id="paper"><div id="bar" role="toolbar" aria-label="Write on the page"><button data-t="text">Add text</button><button data-t="tick">Add tick</button><button data-t="sign">Signature</button><label>Ink <select id="ink"><option value="black">Black</option><option value="blue">Blue</option></select></label><button id="out" aria-label="Zoom out">−</button><button id="in" aria-label="Zoom in">+</button><span id="hint" role="status"></span></div><div id="pages"></div></section></div>
+<dialog id="sd"><h2>Draw your signature</h2><canvas id="pad" width="1200" height="360"></canvas><div class="row"><button id="sclr">Clear</button><button id="scan">Cancel</button><button id="sok" class="ink">Use signature</button></div></dialog>
+<div id="busy" hidden role="status"><p id="bmsg">Reading the form…</p></div>
+<script src="lib/pdf-lib.min.js"></script><script type="module" src="app.js"></script></body></html>
