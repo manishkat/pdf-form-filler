@@ -1,4 +1,4 @@
-import{date,match}from"./match.js?v=6";
+import{date,match}from"./match.js?v=9";
 // turning spoken or typed words into an answer for one question
 const NUM={zero:0,oh:0,o:0,one:1,two:2,to:2,three:3,four:4,for:4,five:5,six:6,seven:7,eight:8,nine:9};
 export const digits=s=>{let o="",x=1;for(const w of s.toLowerCase().split(/[\s-]+/)){if(w=="double"){x=2;continue}if(w=="triple"){x=3;continue}const d=w in NUM?String(NUM[w]):w.replace(/\D/g,"");o+=d.repeat(x);x=1}return o};

@@ -10,6 +10,7 @@ Open any PDF form or a photo of one, answer plain questions, and get the form fi
 - Choose a cross or a tick for boxes.
 - Mark any question **Not needed** to leave it empty.
 - Change words that are already on the page, or cover them.
+- Pick dates from a calendar, and common answers from lists.
 - Join PDFs and photos. Move, turn, add and delete pages.
 - Start from a blank page.
 - Download a PDF or pictures, save to a folder you choose, share, print, or save unfinished work and carry on later.

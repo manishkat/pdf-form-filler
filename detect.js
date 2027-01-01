@@ -39,6 +39,9 @@ export function detect(gray,W,H,k,lines){
     let own="",lx=-1;for(const l of lines){if(Math.abs(l.y-y)>7)continue;const m=l.s.search(/_{3,}/);
       if(m>=0&&l.x<x1&&l.x1>x-3){const parts=l.s.split(/_{3,}/),same=hs.filter(o=>Math.abs(o.y0-q.y0)<4&&o.a/k>=l.x-2&&o.b/k<=l.x1+4).sort((a,b)=>a.a-b.a);own=(parts[Math.max(0,same.indexOf(q))]||"").trim();if(own)break}
       else if(m<0&&l.x1<=x+4&&l.x1>x-45&&l.x1>lx){own=l.s;lx=l.x1}}
+    // labels on the left, blanks lined up in a column further right
+    if(!own){const c=lines.filter(l=>Math.abs(l.y-y)<=7&&l.x1<=x+4).sort((a,b)=>b.x1-a.x1)[0],mid=c&&hs.some(o=>o!=q&&Math.abs(o.y0-q.y0)<6*k&&o.a/k>c.x1-2&&o.b/k<=x+2);
+      if(c&&!mid&&x-c.x1<260&&c.s.length<60&&(/[:?*]$/.test(c.s)||c.s.length<40&&!/[.,;]$/.test(c.s)&&hs.filter(o=>Math.abs(o.a-q.a)<2*k&&Math.abs(o.b-q.b)<2*k).length>2&&!lines.some(l=>l.x<x1&&l.x1>x&&l.y<y+2&&l.y>y-11)))own=c.s}
     if(!own||own.length>90||x1-x>W/k*.4&&!/:$/.test(own)&&!lines.some(l=>/_{3,}/.test(l.s)&&Math.abs(l.y-y)<7)||F.some(f=>f.kind=="text"&&Math.abs(f.y+f.h-y)<9&&Math.abs(f.x-x)<8))continue;
     F.push({kind:"text",x,y:y-14,w:x1-x,h:14,own})}
   const skip=/^(day|month|year|dd|mm|yyyy|or|\W+)$/i,head=l=>/completed by|^section\b/i.test(l.s)||l.h>med*1.5;
