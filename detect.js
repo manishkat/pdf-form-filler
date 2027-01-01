@@ -2,7 +2,7 @@
 export function toLines(items){
   const a=items.filter(i=>i.s.trim()).sort((p,q)=>Math.abs(p.y-q.y)>2.5?p.y-q.y:p.x-q.x),L=[];
   for(const i of a){const l=L.find(l=>Math.abs(l.y-i.y)<=2.5&&i.x-l.x1<Math.max(5,i.h*.7)&&i.x>=l.x1-3);
-    if(l){l.s+=(i.x-l.x1>i.h*.12&&!/\s$/.test(l.s)?" ":"")+i.s;l.x1=Math.max(l.x1,i.x+i.w);l.h=Math.max(l.h,i.h)}else L.push({x:i.x,x1:i.x+i.w,y:i.y,h:i.h,s:i.s})}
+    if(l){l.s+=(i.x-l.x1>i.h*.12&&!/\s$/.test(l.s)?" ":"")+i.s;l.x1=Math.max(l.x1,i.x+i.w);l.h=Math.max(l.h,i.h)}else L.push({x:i.x,x1:i.x+i.w,y:i.y,h:i.h,s:i.s,f:i.f})}
   return L.map(l=>({...l,s:l.s.replace(/\s+/g," ").trim(),top:l.y-l.h*.8,bot:l.y+l.h*.2})).filter(l=>!/^\d{1,2}[.)]?$/.test(l.s));
 }
 export function detect(gray,W,H,k,lines){

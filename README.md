@@ -9,7 +9,9 @@ Open any PDF form or a photo of one, answer plain questions, and get the form fi
 - Save your own details in your browser, so names are always spelled right.
 - Choose a cross or a tick for boxes.
 - Mark any question **Not needed** to leave it empty.
-- Start from a blank page or add pages.
+- Change words that are already on the page, or cover them.
+- Join PDFs and photos. Move, turn, add and delete pages.
+- Start from a blank page.
 - Download a PDF or pictures, save to a folder you choose, share, print, or save unfinished work and carry on later.
 - Reads scanned forms in English.
 - Everything runs in the browser. Forms and answers are not uploaded or stored.
